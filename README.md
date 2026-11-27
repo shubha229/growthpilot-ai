@@ -1,5 +1,18 @@
 # GrowthPilot AI
 
+## Production deployment
+
+GrowthPilot uses a separate frontend and backend deployment:
+
+- Deploy `frontend/` on Vercel.
+- Deploy `backend/` on Render.
+- Provision a Render PostgreSQL database and set `DATABASE_URL` to its connection string.
+- Set `VITE_API_URL` on Vercel to `<render-api-url>/api`.
+- Set `CORS_ORIGINS` on Render to the exact Vercel frontend origin.
+- Set `JWT_SECRET_KEY`, `OPENAI_API_KEY`, and Razorpay variables in the Render dashboard rather than in source files.
+
+The backend blueprint is in `backend/render.yaml`, and the Vite SPA routing configuration is in `frontend/vercel.json`.
+
 A full-stack AI-powered business growth SaaS application. This repository starts with a working project foundation: React/Vite/Tailwind frontend, FastAPI/SQLAlchemy backend, JWT authentication, and business onboarding.
 
 ## Prerequisites
